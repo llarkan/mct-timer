@@ -128,3 +128,11 @@
     gap: 4px;
     padding: 12px 20px;
 }
+/* Background cards: same size whether a background is shown or hidden */
+.bg-item { position: relative; width: 164px; box-sizing: border-box; }
+.bg-item:has(.bg-actions > :nth-child(3)) { width: 236px; }
+.bg-item .bg-state { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); background: rgba(36,36,36,0.85); color: white; font: 600 13px "Segoe UI", sans-serif; padding: 2px 8px; border-radius: 4px; pointer-events: none; }
+/* Form controls stay readable when the browser uses dark mode */
+.form { color-scheme: light; }
+.form select, .form option, .form textarea, .form input { color: #242424; }
+.form select { min-height: 40px; min-width: 140px; }
