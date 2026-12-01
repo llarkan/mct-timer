@@ -3,11 +3,13 @@
 
 @{
     ViewData["Title"] = "Timer";
+    var settingsLabel = Context.Request.Cookies.ContainsKey("jwt") ? "Settings" : "Sign in to customize";
 }
 <div id="gbmainbg" style="overflow:auto">
     <nav id="menu" class="menu" aria-label="Site">
+        <a href="/" title="Home"><img class="option" src="~/icons/home-w.png" alt="Home" /></a>
+        <a href="/sets" target="_blank" rel="noopener" title="@settingsLabel (opens in a new tab)"><img class="option" src="~/icons/gear-w.png" alt="@settingsLabel (opens in a new tab)" /></a>
         <a href="/info" target="_blank" rel="noopener" title="Help (opens in a new tab)"><img class="option" src="~/icons/info-w.png" alt="Help (opens in a new tab)" /></a>
-        <div class="project-name">aka.ms/timer</div>
     </nav>
     <div id="bingbg" class="bingbg" style="display:none">
         <a href="https://www.bing.com/apps/wallpaper" target="_blank" rel="noopener"><img src="/bg-lib/bingbg.png" alt="Bing wallpapers (opens in a new tab)" title="Bing wallpapers (opens in a new tab)" /></a>
