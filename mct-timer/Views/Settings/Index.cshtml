@@ -48,16 +48,8 @@
                     }
                 </select>
             </div>
-            <div class="field-row">
-                <label for="Language" class="field-label">Language</label>
-                <select name="Language" id="Language" style="padding:3px;font-size:13pt">
-                @foreach (int lng in typeof(User.Languages).GetEnumValues())
-                {
-                    <option selected="@((int)Model.Language == lng)"
-                            value="@lng">@typeof(User.Languages).GetEnumName(lng)</option>
-                }
-                </select>
-            </div>
+            <!-- Language is hidden until the site has translations. The current value is still saved. -->
+            <input type="hidden" name="Language" value="@((int)Model.Language)" />
             <div class="form-actions">
                 <button type="submit" class="submit">Save</button>
             </div>
@@ -65,7 +57,7 @@
 
         <h2 class="field-label" style="margin-top:24px">Backgrounds</h2>
         <p class="info">
-            Choose which backgrounds appear while a timer runs, or add your own.
+            Choose which backgrounds are displayed while a timer runs, or add your own.
         </p>
 
         <div class="form-actions">
