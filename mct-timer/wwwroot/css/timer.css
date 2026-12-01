@@ -172,3 +172,8 @@
 .infopad #alert { top: 4px; left: 4px; min-width: 40px; min-height: 40px; padding: 2px; }
 .infopad #alert img { width: 32px; height: 32px; }
 #timer-title { padding-left: 40px; }
+/* Music button: a slash over the speaker means music is off, so the state shows by shape, not only by label */
+.timer__btn--music { position: relative; }
+.timer__btn--music:not(.is-playing)::after { content: ""; position: absolute; top: 50%; left: 50%; width: 3px; height: 32px; background: white; border-radius: 2px; box-shadow: 0 0 0 2px #0f6cbd; transform: translate(-50%, -50%) rotate(-45deg); pointer-events: none; }
+.timer__btn--music:hover:not(.is-playing)::after { box-shadow: 0 0 0 2px #115ea3; }
+.timer__btn--music:active:not(.is-playing)::after { box-shadow: 0 0 0 2px #0f548c; }
