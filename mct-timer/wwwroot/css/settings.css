@@ -136,3 +136,6 @@
 .form { color-scheme: light; }
 .form select, .form option, .form textarea, .form input { color: #242424; }
 .form select { min-height: 40px; min-width: 140px; }
+/* Dropdown lists: explicit colors so no browser theme can turn the text white */
+.form select, .form select option { color-scheme: light !important; color: #242424 !important; background-color: #ffffff !important; }
+.form select option:checked { background-color: #cfe4fa !important; }
