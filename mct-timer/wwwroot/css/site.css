@@ -452,3 +452,6 @@ input[aria-invalid="true"] {
         margin: 8px;
     }
 }
+/* Header menu: same spacing and site name on every page */
+.menu { margin: 8px 8px 0 0; padding: 4px 6px; text-align: center; z-index: 10; }
+.menu::after { content: "aka.ms/timer"; display: block; padding: 0 4px 2px; font: 400 18px "Segoe UI", sans-serif; color: white; white-space: nowrap; }
