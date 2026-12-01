@@ -106,6 +106,7 @@
     setMusicLabel(label) {
         this.el.music.setAttribute("aria-label", label);
         this.el.music.title = label;
+        this.el.music.classList.toggle("is-playing", label === "Stop music");
     }
 
     //show the finished state once: text, not only red digits, says the time is up
@@ -159,6 +160,7 @@
         } else if (this.remainingSeconds < 10 && this.alert) {
             this.el.intro.pause();
             this.el.intro.currentTime = 0
+            this.setMusicLabel("Play music");
             this.el.timeisup.play();
         } else if (this.remainingSeconds < 60) {           
             this.el.timepart1.style.color = this.el.timepart2.style.color = this.el.timediv.style.color = "red";
