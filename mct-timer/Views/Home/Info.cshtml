@@ -1,5 +1,7 @@
 @{
     ViewData["Title"] = "Help";
+    var isSignedIn = Context.Request.Cookies.ContainsKey("jwt");
+    var settingsLabel = isSignedIn ? "Settings" : "Sign in to customize";
 
     // Static website endpoint; the blob endpoint rejects anonymous access on this account.
     var cdn = (ViewData["CDNUrl"] as string ?? "").TrimEnd('/');
@@ -18,32 +20,30 @@
 }
 
 <div id="gbmainbg">
-    <div id="menu" class="menu">
-        <img class="option" src="~/icons/home-w.png" title="Home" alt="Home" onclick="javascript:location.href = '/'" />
-        <img class="option" src="~/icons/gear-w.png" title="Sign in to customize" alt="Sign in to customize" onclick="javascript:location.href='/sets'" />
-        <img class="option" src="~/icons/info-w.png" title="Help" alt="Help" onclick="javascript:location.href='/info'" />
-    </div>
+    <nav id="menu" class="menu" aria-label="Site">
+        <a href="/" title="Home"><img class="option" src="~/icons/home-w.png" alt="Home" /></a>
+        <a href="/sets" title="@settingsLabel"><img class="option" src="~/icons/gear-w.png" alt="@settingsLabel" /></a>
+        <a href="/info" title="Help" aria-current="page"><img class="option" src="~/icons/info-w.png" alt="Help" /></a>
+    </nav>
 
     <div id="loc" class="location">
-        <a href="https://maps.app.goo.gl/hbQkUNNToMNu8HFx9" target="_blank"><img class="option"
-                src="~/icons/location-w.png" title="Image location" alt="Image location" /></a>
+        <a href="https://maps.app.goo.gl/hbQkUNNToMNu8HFx9" target="_blank" rel="noopener" title="Image location (opens in a new tab)"><img class="option"
+                src="~/icons/location-w.png" alt="Image location (opens in a new tab)" /></a>
     </div>
 
     <div id="location-info">
         Turkey, Kekova
     </div>
 
-    <div id="info-secondbg">
-        <div class="info-header-container">
-            <div class="info-header" id="manual-header" onclick="showTab('user-manual')">User guide</div>
-            <div class="info-divider">|</div>
-            <div class="info-header" id="videos-header" onclick="showTab('videos')">Videos</div>
-            <div class="info-divider">|</div>
-            <div class="info-header" id="about-header" onclick="showTab('about-project')">About</div>
+    <main id="info-secondbg">
+        <div class="info-header-container" role="tablist" aria-label="Help">
+            <button type="button" class="info-header" id="manual-header" role="tab" aria-controls="user-manual" aria-selected="true" onclick="showTab('user-manual')">User guide</button>
+            <button type="button" class="info-header" id="videos-header" role="tab" aria-controls="videos" aria-selected="false" tabindex="-1" onclick="showTab('videos')">Videos</button>
+            <button type="button" class="info-header" id="about-header" role="tab" aria-controls="about-project" aria-selected="false" tabindex="-1" onclick="showTab('about-project')">About</button>
         </div>
         <div id="info-set">
 
-            <div id="user-manual" class="info-text" style="display: none;">
+            <div id="user-manual" class="info-text" role="tabpanel" aria-labelledby="manual-header" tabindex="0" style="display: none;">
                 <h1>Get started</h1>
                 <p>MCT Timer helps you run class breaks. Choose a break type and the time class resumes, start the timer, and share your screen so everyone knows when to come back. You don't need an account to run a timer.</p>
 
@@ -126,7 +126,7 @@
                 </ol>
             </div>
 
-            <div id="videos" class="info-text" style="display: none;">
+            <div id="videos" class="info-text" role="tabpanel" aria-labelledby="videos-header" tabindex="0" style="display: none;">
                 <h1>Videos</h1>
                 @if (videos.Count == 0)
                 {
@@ -149,7 +149,7 @@
                 }
             </div>
 
-            <div id="about-project" class="info-text">
+            <div id="about-project" class="info-text" role="tabpanel" aria-labelledby="about-header" tabindex="0">
                 <h1>Project hosting</h1>
                 <p>MCT Timer runs on Azure App Service, so it can scale as more trainers use it. It's built and maintained by the Microsoft Trainers Team, who keep improving it based on trainer feedback.</p>
                 <p>MCT Timer is free and open to everyone. You don't need an account to run a timer.</p>
@@ -169,7 +169,8 @@
             </div>
         </div>
 
-    </div>
+    </main>
+</div>
 
 
 @section Scripts
@@ -182,13 +183,32 @@
 
             const tabs = { "user-manual": "manual-header", "videos": "videos-header", "about-project": "about-header" };
 
-            function showTab(name) {
+            function showTab(name, moveFocus) {
                 for (const [panel, header] of Object.entries(tabs)) {
                     const on = panel === name;
+                    const tab = document.getElementById(header);
                     document.getElementById(panel).style.display = on ? "block" : "none";
-                    document.getElementById(header).classList.toggle("active", on);
+                    tab.classList.toggle("active", on);
+                    tab.setAttribute("aria-selected", on ? "true" : "false");
+                    tab.tabIndex = on ? 0 : -1;
+                    if (on && moveFocus) tab.focus();
                 }
             }
+
+            // Arrow keys, Home and End move between tabs (ARIA tabs pattern).
+            document.querySelector(".info-header-container").addEventListener("keydown", (e) => {
+                const order = Object.keys(tabs);
+                const current = order.findIndex(p => document.getElementById(tabs[p]).getAttribute("aria-selected") === "true");
+                let next = -1;
+                if (e.key === "ArrowRight") next = (current + 1) % order.length;
+                else if (e.key === "ArrowLeft") next = (current - 1 + order.length) % order.length;
+                else if (e.key === "Home") next = 0;
+                else if (e.key === "End") next = order.length - 1;
+                if (next >= 0) {
+                    e.preventDefault();
+                    showTab(order[next], true);
+                }
+            });
 
             $(document).ready(function () {
                 document.querySelector("#gbmainbg").style.backgroundImage = "url(/bg-lib/info.jpg)";
