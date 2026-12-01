@@ -169,3 +169,6 @@
 /* All three running-page buttons share one style: same role, same color (Fluent 2 consistency).
    White icons on #0f6cbd meet the 3:1 non-text contrast minimum (WCAG 1.4.11). */
 #timer-title { padding-left: 30px; font-size: 18px; }
+.infopad #alert { top: 4px; left: 4px; min-width: 40px; min-height: 40px; padding: 2px; }
+.infopad #alert img { width: 32px; height: 32px; }
+#timer-title { padding-left: 40px; }
